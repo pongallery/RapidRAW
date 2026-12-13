@@ -119,32 +119,32 @@
     },
     "curves": {
       "channels": {
-        "blue": "น้ำเงิน",
-        "green": "เขียว",
-        "luma": "ลูมา",
-        "red": "แดง"
+        "blue": "Blue",
+        "green": "Green",
+        "luma": "Luma",
+        "red": "Red"
       },
-      "channelTitle": "ช่อง {{channel}}",
-      "copyParametric": "คัดลอกเส้นโค้งแบบพาราเมตริกของช่อง {{channel}}",
-      "copyPoint": "คัดลอกเส้นโค้งแบบจุดของช่อง {{channel}}",
-      "curveDataUnavailable": "ไม่มีข้อมูลเส้นโค้ง",
-      "parametricCurve": "เส้นโค้งแบบพาราเมตริก",
+      "channelTitle": "{{channel}} Channel",
+      "copyParametric": "Copy {{channel}} Parametric Curve",
+      "copyPoint": "Copy {{channel}} Point Curve",
+      "curveDataUnavailable": "Curve data not available.",
+      "parametricCurve": "Parametric Curve",
       "params": {
-        "blackLevel": "ระดับสีดำ",
-        "darks": "โทนมืด",
-        "highlights": "ส่วนสว่าง",
-        "lights": "โทนสว่าง",
-        "shadows": "ส่วนเงา",
-        "whiteLevel": "ระดับสีขาว"
+        "blackLevel": "Black Level",
+        "darks": "Darks",
+        "highlights": "Highlights",
+        "lights": "Lights",
+        "shadows": "Shadows",
+        "whiteLevel": "White Level"
       },
-      "pasteFromParametric": "วางจากเส้นโค้งแบบพาราเมตริก",
-      "pasteParametric": "วางเส้นโค้งแบบพาราเมตริก",
-      "pastePoint": "วางเส้นโค้งแบบจุด",
-      "pointCurve": "เส้นโค้งแบบจุด",
-      "resetAllParametric": "รีเซ็ตเส้นโค้งแบบพาราเมตริกทั้งหมด",
-      "resetAllPoint": "รีเซ็ตเส้นโค้งแบบจุดทั้งหมด",
-      "resetParametric": "รีเซ็ตเส้นโค้งแบบพาราเมตริกของช่อง {{channel}}",
-      "resetPoint": "รีเซ็ตเส้นโค้งแบบจุดของช่อง {{channel}}"
+      "pasteFromParametric": "Paste from Parametric Curve",
+      "pasteParametric": "Paste Parametric Curve",
+      "pastePoint": "Paste Point Curve",
+      "pointCurve": "Point Curve",
+      "resetAllParametric": "Reset All Parametric Curves",
+      "resetAllPoint": "Reset All Point Curves",
+      "resetParametric": "Reset {{channel}} Parametric Curve",
+      "resetPoint": "Reset {{channel}} Point Curve"
     },
     "details": {
       "aiDenoise": "ลดนอยส์ด้วย AI",
@@ -522,7 +522,7 @@
       "sections": {
         "basic": "พื้นฐาน",
         "color": "สี",
-        "curves": "เส้นโค้ง",
+        "curves": "Curves",
         "details": "รายละเอียด",
         "effects": "เอฟเฟกต์"
       },
@@ -1681,7 +1681,7 @@
         "colorGrading": "การเกรดสี",
         "colorMixer": "ตัวผสมสี",
         "cropAspectRatio": "การครอปและอัตราส่วนภาพ",
-        "curves": "เส้นโค้ง",
+        "curves": "Curves",
         "fog": "หมอก",
         "grain": "เกรน",
         "guidedPerspective": "ปรับเพอร์สเปกทีฟด้วยเส้นนำ",
