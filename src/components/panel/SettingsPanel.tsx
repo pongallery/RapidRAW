@@ -1169,6 +1169,7 @@ export default function SettingsPanel({
                             { value: 'sv', label: 'Svenska' },
                             { value: 'vi', label: 'Tiếng Việt' },
                             { value: 'tr', label: 'Türkçe' },
+                            { value: 'th', label: 'ภาษาไทย' },
                             { value: 'ru', label: 'Русский' },
                             { value: 'uk', label: 'Українська' },
                             { value: 'ja', label: '日本語' },
