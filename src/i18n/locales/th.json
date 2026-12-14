@@ -276,9 +276,6 @@
     "albums": {
       "alreadyAtRoot": "อยู่ที่ระดับบนสุดแล้ว",
       "alreadyHere": "อยู่ที่นี่แล้ว",
-      "confirmDeleteAlbum": "ยืนยันการลบอัลบั้ม",
-      "confirmDeleteGroupEmpty": "ยืนยันการลบกลุ่มอัลบั้ม",
-      "confirmDeleteGroupNested": "ยืนยันการลบกลุ่มและอัลบั้มทั้งหมดในกลุ่ม",
       "deleteAlbum": "ลบอัลบั้ม",
       "deleteGroup": "ลบกลุ่ม",
       "moveHere": "ย้ายมาที่นี่",
@@ -345,7 +342,6 @@
       "resetToNeutral": "คืนค่าเป็นกลาง",
       "stitchPanorama": "ต่อภาพพาโนรามา",
       "superResolution": "RapidRes (2x)",
-      "tagging": "การติดแท็ก",
       "undo": "เลิกทำ",
       "unflagged": "ไม่ติดธง"
     },
@@ -358,11 +354,13 @@
       "importImages": "นำเข้าภาพ",
       "moveHere_one": "ย้ายภาพมาที่นี่",
       "moveHere_other": "ย้าย {{count}} ภาพมาที่นี่",
+      "moveFolderHere": "ย้ายโฟลเดอร์มาที่นี่",
+      "copyFolderHere": "คัดลอกโฟลเดอร์มาที่นี่",
       "newFolder": "โฟลเดอร์ใหม่",
       "paste": "วาง",
       "pin": "ปักหมุดโฟลเดอร์",
       "refresh": "รีเฟรชโฟลเดอร์",
-      "removeRoot": "นำโฟลเดอร์รากออก",
+      "removeRoot": "นำออกจากคลังภาพ",
       "renameFolder": "เปลี่ยนชื่อโฟลเดอร์",
       "showExplorer": "แสดงในตัวจัดการไฟล์",
       "unpin": "เลิกปักหมุดโฟลเดอร์"
@@ -379,13 +377,6 @@
       "title": "รวม",
       "burstDenoise": "ลดนอยส์จากภาพถ่ายต่อเนื่อง",
       "longExposure": "เปิดรับแสงนาน"
-    },
-    "tagging": {
-      "addTagTooltip": "เพิ่มแท็ก",
-      "noTags": "ยังไม่มีแท็ก",
-      "placeholder": "เพิ่มแท็ก...",
-      "removeTooltip": "นำแท็ก \"{{tag}}\" ออก",
-      "shortcutsHeading": "ปุ่มลัด"
     },
     "thumbnail": {
       "addToAlbum": "เพิ่มลงในอัลบั้ม",
@@ -445,16 +436,10 @@
       "editInWaiting": "กำลังรอ {{app}} บันทึกไฟล์ในแอปนั้นเพื่อนำกลับเข้ามา หรือปิดข้อความนี้เพื่อหยุดรอ",
       "failedAddToAlbum": "เพิ่มลงในอัลบั้มไม่ได้: {{err}}",
       "failedApplyAuto": "ปรับภาพอัตโนมัติไม่ได้: {{err}}",
-      "failedChangeIcon": "เปลี่ยนไอคอนไม่ได้: {{err}}",
       "failedCopy": "คัดลอกไฟล์ไม่ได้: {{err}}",
       "failedCreateVirtualCopy": "สร้างสำเนาเสมือนไม่ได้: {{err}}",
-      "failedDelete": "ลบไม่ได้: {{err}}",
       "failedDeleteFolder": "ลบโฟลเดอร์ไม่ได้: {{err}}",
-      "failedDuplicate": "ทำสำเนาไฟล์ไม่ได้: {{err}}",
-      "failedMove": "ย้ายไฟล์ไม่ได้: {{err}}",
-      "failedMoveError": "ย้ายไม่ได้: {{err}}",
-      "failedMoveInvalid": "ย้ายไม่ได้ เนื่องจากไม่พบกลุ่มปลายทางหรือกลุ่มไม่ถูกต้อง",
-      "failedRemoveImages": "นำภาพออกไม่ได้: {{err}}"
+      "failedDuplicate": "ทำสำเนาไฟล์ไม่ได้: {{err}}"
     },
     "videos": {
       "copy_one": "คัดลอกวิดีโอ",
@@ -802,6 +787,15 @@
       },
       "verticalLine": "เส้นไกด์แนวตั้ง #{{index}}"
     },
+    "history": {
+      "clear": "ล้างประวัติ",
+      "clearFailed": "ล้างประวัติไม่ได้: {{err}}",
+      "clearMessage": "ระบบจะลบประวัติการแก้ไขทุกขั้นตอนของภาพนี้ โดยเก็บการแก้ไขปัจจุบันและสแนปช็อตไว้",
+      "empty": "ยังไม่มีประวัติ",
+      "imported": "การแก้ไขที่นำเข้า",
+      "initial": "สถานะเริ่มต้น",
+      "snapshotFromStep": "สร้างสแนปช็อตจากขั้นตอนนี้"
+    },
     "layout": {
       "split": "แบ่ง"
     },
@@ -913,10 +907,6 @@
       }
     },
     "metadata": {
-      "author": {
-        "creatorDetails": "รายละเอียดผู้สร้าง",
-        "title": "ผู้สร้างและลิขสิทธิ์"
-      },
       "camera": {
         "aperture": "รูรับแสง",
         "focalLength": "ทางยาวโฟกัส",
@@ -926,18 +916,10 @@
         "shutterSpeed": "ความเร็วชัตเตอร์",
         "title": "รายละเอียดกล้อง"
       },
-      "clickToEdit": "คลิกเพื่อแก้ไข",
       "copied": "คัดลอกแล้ว",
       "copy": "คัดลอก",
-      "emptyClickToAdd": "ว่าง (คลิกเพื่อเพิ่ม)",
       "extendedExif": {
         "title": "ข้อมูล EXIF เพิ่มเติม"
-      },
-      "fields": {
-        "author": "ผู้สร้าง",
-        "comments": "ความคิดเห็น",
-        "copyright": "ลิขสิทธิ์",
-        "title": "ชื่อเรื่อง"
       },
       "fileInfo": {
         "dimensions": "{{width}} × {{height}} px • {{megapixels}} MP",
@@ -954,13 +936,10 @@
         "title": "ตำแหน่ง GPS"
       },
       "organization": {
-        "addTagPlaceholder": "เพิ่มแท็ก...",
         "colorLabel": "ป้ายสี",
         "none": "ไม่มี",
-        "noTags": "ไม่มีแท็ก",
         "rating": "คะแนน",
-        "ratingLabels": "คะแนนและป้ายกำกับ",
-        "tags": "แท็ก",
+        "ratingLabels": "คะแนน ป้ายกำกับ และคำสำคัญ",
         "title": "การจัดระเบียบ"
       },
       "title": "ข้อมูลเมตา"
@@ -1021,6 +1000,21 @@
         "style": "สไตล์",
         "tool": "เครื่องมือ"
       }
+    },
+    "snapshots": {
+      "apply": "ใช้",
+      "create": "สแนปช็อตใหม่",
+      "defaultName": "สแนปช็อต {{number}}",
+      "delete": "ลบ",
+      "deleteTitle": "ลบ {{name}} หรือไม่",
+      "deleteMessage": "ระบบจะลบสแนปช็อตนี้ออกจากภาพ",
+      "empty": "ยังไม่มีสแนปช็อต",
+      "failed": "ดำเนินการกับสแนปช็อตไม่ได้: {{err}}",
+      "historyLabel": "สแนปช็อต: {{name}}",
+      "rename": "เปลี่ยนชื่อ",
+      "title": "สแนปช็อต",
+      "update": "อัปเดตด้วยการตั้งค่าปัจจุบัน",
+      "virtualCopy": "สร้างสำเนาเสมือน"
     },
     "speedEdit": {
       "copied": "คัดลอก <0>{{label}}</0> <1>{{value}}</1> แล้ว",
@@ -1319,7 +1313,6 @@
       }
     },
     "culling": {
-      "addTagPlaceholder": "เพิ่มแท็ก...",
       "altCullingPreviewHighRes": "ตัวอย่างความละเอียดสูงสำหรับคัดภาพ",
       "altThumbnailLoading": "การโหลดภาพขนาดย่อ",
       "cameraSettings": "การตั้งค่ากล้อง",
@@ -1330,14 +1323,12 @@
       "moreSideBySide": "แสดงภาพเคียงกันมากขึ้น",
       "noMetadataAvailable": "ไม่มีข้อมูลเมตา",
       "none": "ไม่มี",
-      "noTagsAdded": "ยังไม่มีแท็ก",
       "rateAndLabel": "ให้คะแนนและติดป้ายกำกับ",
       "rating": "คะแนน",
       "removeFromComparison": "นำออกจากการเปรียบเทียบและยกเลิกการเลือก",
       "selectImagesToCompare": "เลือกภาพเพื่อเปรียบเทียบ",
       "shownOfSelected": "แสดง {{shown}} จาก {{total}} ภาพที่เลือก",
       "syncZoomAndPan": "ซิงค์การซูมและการเลื่อนภาพ",
-      "tags": "แท็ก",
       "toggleFit": "สลับระหว่าง 1:1 กับพอดีจอ",
       "undoRemove": "เลิกทำการนำออก",
       "vc": "VC"
@@ -1349,34 +1340,31 @@
       "undo": "เลิกทำ"
     },
     "filters": {
-      "edited": {
-        "all": "ภาพทั้งหมด",
-        "editedOnly": "เฉพาะภาพที่แก้ไขแล้ว",
-        "uneditedOnly": "เฉพาะภาพที่ยังไม่ได้แก้ไข"
-      },
+      "clearAll": "ล้างทั้งหมด",
       "flag": {
-        "all": "ภาพทั้งหมด",
-        "excludeRejected": "ซ่อนภาพที่คัดออก",
         "picked": "คัดเข้าแล้ว",
-        "rejected": "คัดออกแล้ว"
+        "rejected": "คัดออกแล้ว",
+        "all": "ภาพทั้งหมด",
+        "excludeRejected": "ซ่อนภาพที่คัดออก"
       },
-      "noMatch": "ไม่พบภาพที่ตรงกับตัวกรอง",
+      "or": "หรือ",
       "rating": {
         "all": "แสดงทั้งหมด",
         "andDownSuffix": "ลงไป",
         "andUpSuffix": "ขึ้นไป",
-        "fiveOnly": "เฉพาะ 5",
-        "fourAndUp": "4 ขึ้นไป",
-        "oneAndUp": "1 ขึ้นไป",
         "onlySuffix": "เท่านั้น",
-        "threeAndUp": "3 ขึ้นไป",
-        "twoAndUp": "2 ขึ้นไป",
         "unrated": "เฉพาะภาพที่ยังไม่ได้ให้คะแนน"
       },
       "raw": {
+        "rawOnly": "เฉพาะไฟล์ RAW",
         "all": "ทุกประเภท",
-        "nonRawOnly": "เฉพาะไฟล์ที่ไม่ใช่ RAW",
-        "rawOnly": "เฉพาะไฟล์ RAW"
+        "nonRawOnly": "เฉพาะไฟล์ที่ไม่ใช่ RAW"
+      },
+      "shown": "{{shown}} จาก {{total}}",
+      "edited": {
+        "all": "ภาพทั้งหมด",
+        "editedOnly": "เฉพาะภาพที่แก้ไขแล้ว",
+        "uneditedOnly": "เฉพาะภาพที่ยังไม่ได้แก้ไข"
       }
     },
     "folders": {
@@ -1384,9 +1372,8 @@
       "collapseSection": "ยุบ {{section}}",
       "expandSection": "ขยาย {{section}}",
       "loading": "กำลังโหลดโฟลเดอร์...",
-      "noFoldersFound": "ไม่พบโฟลเดอร์",
-      "openFolderInstruction": "เปิดโฟลเดอร์เพื่อดูโครงสร้างภายใน",
-      "searchPlaceholder": "ค้นหาโฟลเดอร์...",
+      "noFoldersFound": "ไม่พบผลลัพธ์",
+      "searchPlaceholder": "ค้นหา…",
       "sections": {
         "albums": "อัลบั้ม",
         "folders": "โฟลเดอร์",
@@ -1409,7 +1396,8 @@
         "navForward": "ไปข้างหน้า",
         "sortFolders": "เรียงโฟลเดอร์"
       },
-      "noAlbums": "ไม่มีอัลบั้ม"
+      "noAlbums": "ไม่มีอัลบั้ม",
+      "none": "ไม่มีโฟลเดอร์ในคลังภาพ"
     },
     "grid": {
       "columns": {
@@ -1423,19 +1411,21 @@
         "shutter": "ชัตเตอร์"
       },
       "emptyFolder": "ไม่มีภาพในโฟลเดอร์นี้",
-      "emptyAlbum": "ไม่มีภาพในอัลบั้มนี้"
+      "emptyAlbum": "ไม่มีภาพในอัลบั้มนี้",
+      "emptyViews": {
+        "all": "ยังไม่มีภาพในคลังภาพ",
+        "recentlyAdded": "ไม่มีภาพที่เพิ่งเพิ่ม",
+        "recentlyEdited": "ไม่มีภาพที่เพิ่งแก้ไข",
+        "other": "ไม่มีภาพให้แสดง"
+      }
     },
     "header": {
       "cancel": "ยกเลิก",
       "deselectAll": "ยกเลิกการเลือกทั้งหมด",
       "search": {
         "addFilterOrSearch": "เพิ่มตัวกรองหรือค้นหา...",
-        "indexingImages": "กำลังทำดัชนีภาพ...",
-        "indexingProgress": "กำลังทำดัชนี... ({{current}}/{{total}})",
-        "matchAll": "ตรงกับทุกแท็ก",
-        "matchAny": "ตรงกับแท็กใดก็ได้",
         "searchOrQuery": "ค้นหาหรือเพิ่มเงื่อนไข",
-        "tooltipAdvancedQueries": "คำค้นขั้นสูง: iso:>800, f:<=2.8, s:1/200, mm:50, camera:sony",
+        "tooltipAdvancedQueries": "การค้นหาขั้นสูง: iso:>800, f:<=2.8, s:1/200, mm:50, camera:sony, rating>=3, label:red, flag:pick, kw:Places/Zurich, taken:2026-11, edited:7d, type:raw, dup:yes ใช้ OR เพื่อค้นหาตามเงื่อนไขใดเงื่อนไขหนึ่ง และใช้ - เพื่อตัดผลลัพธ์ที่ไม่ต้องการออก",
         "tooltipClearSearch": "ล้างการค้นหา",
         "tooltipSearchFilter": "ค้นหาหรือกรอง"
       },
@@ -1447,8 +1437,6 @@
         "displayMode": "โหมดแสดงผล",
         "exifDisabledTooltip": "เปิดการอ่านข้อมูล EXIF ในการตั้งค่าเพื่อใช้ตัวเลือกนี้",
         "filterByColorLabel": "กรองตามป้ายสี",
-        "filterByEdited": "กรองตามสถานะการแก้ไข",
-        "filterByFileType": "กรองตามประเภทไฟล์",
         "filterByFlag": "กรองตามธง",
         "filterByRating": "กรองตามคะแนน",
         "groupEditedFiles": "รวมไฟล์ที่แก้ไขแล้วไว้ในกลุ่มด้วย",
@@ -1473,7 +1461,9 @@
         "sortDescending": "เรียงจากมากไปน้อย",
         "thumbnailFit": "การจัดภาพย่อให้พอดี",
         "thumbnailSize": "ขนาดภาพย่อ",
-        "title": "ตัวเลือกมุมมอง"
+        "title": "ตัวเลือกมุมมอง",
+        "filterByFileType": "กรองตามประเภทไฟล์",
+        "filterByEdited": "กรองตามสถานะการแก้ไข"
       }
     },
     "items": {
@@ -1498,13 +1488,15 @@
       "images_one": "{{count}} ภาพ",
       "images_other": "{{count}} ภาพ",
       "kinds": {
-        "aiTagging": "ติดแท็กด้วย AI",
         "copy": "คัดลอกไฟล์",
         "export": "ส่งออก",
         "import": "นำเข้า",
+        "libraryScan": "สแกนคลังภาพ",
         "modelDownload": "ดาวน์โหลดโมเดล AI",
         "move": "ย้ายไฟล์",
-        "immichDownload": "ดาวน์โหลดจาก Immich"
+        "immichDownload": "ดาวน์โหลดจาก Immich",
+        "keywordSuggestions": "แนะนำคำสำคัญ",
+        "keywordRewrite": "อัปเดตคำสำคัญ"
       },
       "openInLibrary": "เปิดในคลังภาพ",
       "recent": "ล่าสุด",
@@ -1514,7 +1506,11 @@
       "transferred": "{{current}} จาก {{total}}",
       "rate": "{{size}}/วินาที",
       "remaining": "เหลืออีก {{time}}",
-      "cancelDownload": "ยกเลิกการดาวน์โหลด"
+      "cancelDownload": "ยกเลิกการดาวน์โหลด",
+      "scanStages": {
+        "folders": "กำลังค้นหาภาพ",
+        "photos": "กำลังอ่านภาพ"
+      }
     },
     "opened": {
       "title": "ไฟล์ที่เปิด",
@@ -1531,9 +1527,7 @@
       "virtualCopiesWarning_other": "ระบบจะลบสำเนาเสมือนที่ไม่ได้คัดออกอีก {{count}} ภาพด้วย เนื่องจากภาพต้นฉบับถูกคัดออก"
     },
     "search": {
-      "noResults": "ไม่พบผลลัพธ์",
-      "noResultsAiHint": " หากต้องการค้นหาให้ครอบคลุมยิ่งขึ้น ให้เปิดการติดแท็กอัตโนมัติในการตั้งค่า",
-      "noResultsDesc": "ไม่พบภาพที่ตรงกับชื่อไฟล์หรือแท็ก"
+      "noResults": "ไม่พบผลลัพธ์"
     },
     "sort": {
       "aperture": "รูรับแสง",
@@ -1569,7 +1563,6 @@
     "status": {
       "downloading": "กำลังดาวน์โหลด {{status}}...",
       "importing": "กำลังนำเข้าภาพ... ({{current}}/{{total}})",
-      "indexing": "กำลังทำดัชนีภาพ... ({{current}}/{{total}})",
       "moment": "อาจใช้เวลาสักครู่",
       "processing": "กำลังประมวลผลภาพ..."
     },
@@ -1591,6 +1584,365 @@
       "culling": "มุมมองคัดเลือกภาพ",
       "grid": "มุมมองตาราง",
       "list": "มุมมองรายการ"
+    },
+    "keywording": {
+      "title": "คำสำคัญ",
+      "menu": "ตัวเลือกคำสำคัญ",
+      "none": "ไม่มีคำสำคัญ",
+      "placeholder": "เพิ่มคำสำคัญ…",
+      "add": "เพิ่มคำสำคัญ",
+      "remove": "นำ {{keyword}} ออก",
+      "partialTooltip": "{{keyword}} · ใช้กับ {{fits}} จาก {{total}} ภาพ",
+      "implied": "{{keyword}} · มาจากคำสำคัญย่อย",
+      "painter": "แปรงติดคำสำคัญ",
+      "painterArmed": "แปรงติดคำสำคัญ · {{keyword}}",
+      "useAsPainter": "ใช้เป็นแปรงติดคำสำคัญ",
+      "addToSet": "เพิ่มลงในชุดคำสำคัญ",
+      "removeKeyword": "นำออก",
+      "suggestionCount": "{{keyword}} · {{fits}} จาก {{total}}",
+      "dismiss": "ปิดคำแนะนำ",
+      "suggest": "แนะนำคำสำคัญ",
+      "noSuggestions": "ไม่มีคำแนะนำ",
+      "suggestFailed": "แนะนำคำสำคัญไม่ได้: {{error}}",
+      "removeAi": "นำคำสำคัญที่ AI สร้างออก",
+      "keywordSets": "ชุดคำสำคัญ",
+      "setName": "ชุดที่ {{number}}",
+      "editSets": "แก้ไขชุดคำสำคัญ…",
+      "setShortcut": "คำสำคัญที่ {{number}} ในชุดที่ใช้อยู่",
+      "aiRemoved_one": "นำคำสำคัญที่ AI สร้างออกจาก {{count}} ภาพแล้ว",
+      "aiRemoved_other": "นำคำสำคัญที่ AI สร้างออกจาก {{count}} ภาพแล้ว",
+      "undo": {
+        "added_one": "เพิ่ม {{name}} ให้กับ {{count}} ภาพแล้ว",
+        "added_other": "เพิ่ม {{name}} ให้กับ {{count}} ภาพแล้ว",
+        "removed_one": "นำ {{name}} ออกจาก {{count}} ภาพแล้ว",
+        "removed_other": "นำ {{name}} ออกจาก {{count}} ภาพแล้ว",
+        "remove_one": "นำ {{name}} ออกจาก {{count}} ภาพ",
+        "remove_other": "นำ {{name}} ออกจาก {{count}} ภาพ",
+        "painted_one": "แปรงติดคำสำคัญ · {{name}}: {{count}} ภาพ",
+        "painted_other": "แปรงติดคำสำคัญ · {{name}}: {{count}} ภาพ"
+      },
+      "sets": {
+        "title": "ชุดคำสำคัญ",
+        "name": "ชื่อชุด",
+        "newSet": "ชุดใหม่",
+        "deleteSet": "ลบชุด",
+        "slot": "คำสำคัญที่ {{number}}",
+        "clear": "ล้าง",
+        "save": "บันทึก",
+        "cancel": "ยกเลิก"
+      }
+    },
+    "smartAlbum": {
+      "save": "บันทึกเป็นอัลบั้มอัจฉริยะ…",
+      "newTitle": "อัลบั้มอัจฉริยะใหม่",
+      "editTitle": "แก้ไขอัลบั้มอัจฉริยะ",
+      "namePlaceholder": "ชื่ออัลบั้มอัจฉริยะ",
+      "rules": "กฎ",
+      "query": "คำค้น",
+      "queryOnly": "แสดงคำค้นนี้ในรูปแบบกฎไม่ได้",
+      "addRule": "เพิ่มกฎ",
+      "addGroup": "เพิ่มกลุ่ม",
+      "removeRule": "ลบกฎ",
+      "removeGroup": "ลบกลุ่ม",
+      "clearValue": "ล้าง",
+      "and": "และ",
+      "create": "สร้าง",
+      "saveChanges": "บันทึก",
+      "cancel": "ยกเลิก",
+      "matches_one": "พบ {{count}} ภาพที่ตรงตามเงื่อนไข",
+      "matches_other": "พบ {{count}} ภาพที่ตรงตามเงื่อนไข",
+      "goToFolder": "ไปที่โฟลเดอร์",
+      "match": {
+        "all": "ตรงทุกเงื่อนไข",
+        "any": "ตรงอย่างน้อยหนึ่งเงื่อนไข",
+        "none": "ไม่ตรงกับเงื่อนไขใดเลย"
+      },
+      "fields": {
+        "rating": "คะแนน",
+        "flag": "ธง",
+        "label": "ป้ายสี",
+        "kw": "คำสำคัญ",
+        "taken": "วันที่ถ่าย",
+        "edited": "แก้ไข",
+        "added": "เพิ่มในคลังภาพ",
+        "camera": "กล้อง",
+        "lens": "เลนส์",
+        "iso": "ISO",
+        "aperture": "รูรับแสง",
+        "shutter": "ความเร็วชัตเตอร์",
+        "focal": "ทางยาวโฟกัส",
+        "type": "ประเภท",
+        "ext": "นามสกุลไฟล์",
+        "name": "ชื่อไฟล์",
+        "folder": "โฟลเดอร์",
+        "title": "ชื่อเรื่อง",
+        "caption": "คำบรรยาย",
+        "text": "ข้อความใดก็ได้",
+        "dur": "ระยะเวลา",
+        "fps": "อัตราเฟรม",
+        "city": "เมือง",
+        "country": "ประเทศ",
+        "dup": "มีไฟล์ซ้ำ"
+      },
+      "ops": {
+        "is": "เป็น",
+        "isNot": "ไม่ใช่",
+        "atLeast": "อย่างน้อย",
+        "atMost": "ไม่เกิน",
+        "above": "มากกว่า",
+        "below": "น้อยกว่า",
+        "between": "อยู่ระหว่าง",
+        "before": "ก่อน",
+        "after": "หลัง",
+        "inLast": "ย้อนหลัง",
+        "contains": "มีคำว่า",
+        "notContains": "ไม่มีคำว่า",
+        "isEmpty": "ไม่มีข้อมูล",
+        "isNotEmpty": "มีข้อมูล",
+        "never": "ไม่เคย",
+        "ever": "เคย"
+      },
+      "values": {
+        "pick": "คัดเข้าแล้ว",
+        "reject": "คัดออกแล้ว",
+        "none": "ไม่มี",
+        "raw": "RAW",
+        "jpeg": "JPEG",
+        "photo": "ภาพถ่าย",
+        "video": "วิดีโอ",
+        "project": "โปรเจกต์",
+        "yes": "ใช่",
+        "no": "ไม่ใช่"
+      },
+      "units": {
+        "d": "วัน",
+        "w": "สัปดาห์",
+        "m": "เดือน",
+        "y": "ปี"
+      },
+      "quick": {
+        "unedited": "ยังไม่ได้แก้ไข",
+        "noKeywords": "ไม่มีคำสำคัญ"
+      }
+    },
+    "importCatalog": {
+      "title": {
+        "lightroom": "นำเข้าจาก Lightroom",
+        "darktable": "นำเข้าจาก darktable",
+        "digikam": "นำเข้าจาก digiKam",
+        "captureone": "นำเข้าจาก Capture One"
+      },
+      "menu": {
+        "anotherApp": "นำเข้าจากแอปอื่น…"
+      },
+      "fileTypes": {
+        "lightroom": "แค็ตตาล็อก Lightroom",
+        "darktable": "คลังภาพ darktable",
+        "digikam": "ฐานข้อมูล digiKam",
+        "captureone": "เซสชันหรือแค็ตตาล็อก Capture One"
+      },
+      "reading": {
+        "catalog": "กำลังอ่านแค็ตตาล็อก…",
+        "library": "กำลังอ่านคลังภาพ…",
+        "database": "กำลังอ่านฐานข้อมูล…",
+        "session": "กำลังอ่านเซสชัน…"
+      },
+      "failed": {
+        "catalog": "อ่านแค็ตตาล็อกไม่สำเร็จ: {{error}}",
+        "library": "อ่านคลังภาพไม่สำเร็จ: {{error}}",
+        "database": "อ่านฐานข้อมูลไม่สำเร็จ: {{error}}",
+        "session": "อ่านเซสชันไม่สำเร็จ: {{error}}"
+      },
+      "empty": {
+        "catalog": "ไม่มีภาพถ่ายในแค็ตตาล็อกนี้",
+        "library": "ไม่มีภาพถ่ายในคลังภาพนี้",
+        "database": "ไม่มีภาพถ่ายในฐานข้อมูลนี้",
+        "session": "ไม่มีภาพถ่ายในเซสชันนี้"
+      },
+      "counts": {
+        "roots": "โฟลเดอร์ในคลังภาพ",
+        "images": "ภาพถ่าย",
+        "virtualCopies": "สำเนาเสมือน",
+        "rated": "ให้คะแนนแล้ว",
+        "picks": "คัดเข้าแล้ว",
+        "rejects": "คัดออกแล้ว",
+        "labeled": "ป้ายสี",
+        "withText": "มีชื่อเรื่องหรือคำบรรยาย",
+        "withKeywords": "มีคำสำคัญ",
+        "withGps": "มีพิกัด GPS",
+        "withDevelop": "แก้ไขแล้ว",
+        "keywords": "คำสำคัญ",
+        "albums": "อัลบั้ม",
+        "groups": "กลุ่ม",
+        "smartAlbums": "อัลบั้มอัจฉริยะ",
+        "smartAsAlbums": "อัลบั้มอัจฉริยะที่เก็บไว้เป็นอัลบั้มทั่วไป"
+      },
+      "startFromEdits": "ใช้การแก้ไขจาก Lightroom เป็นค่าเริ่มต้น",
+      "startFromEditsTooltip": "ภาพที่ยังไม่ได้แก้ไขใน RapidRAW จะใช้การแก้ไขจาก Lightroom เป็นค่าเริ่มต้น รวมถึงการครอปและปรับภาพให้ตรง ระบบจะไม่นำเข้ามาสก์ การลบจุด การแก้ความคลาดเลนส์ และโปรไฟล์กล้อง",
+      "warnings_one": "คำเตือน {{count}} รายการ",
+      "warnings_other": "คำเตือน {{count}} รายการ",
+      "import": "นำเข้า",
+      "cancel": "ยกเลิก",
+      "heading": "นำเข้าจากแอปอื่น",
+      "choose": {
+        "lightroom": "เลือกแค็ตตาล็อก…",
+        "darktable": "เลือกคลังภาพ…",
+        "digikam": "เลือกฐานข้อมูล…",
+        "captureone": "เลือกแค็ตตาล็อกหรือเซสชัน…"
+      },
+      "done": "นำเข้าเสร็จแล้ว",
+      "doneDetail": "ภาพ: {{photos}} · อัลบั้ม: {{albums}} · คำสำคัญใหม่: {{keywords}}",
+      "showPhotos": "แสดงภาพ",
+      "synced_one": "ใช้การเปลี่ยนแปลงจาก {{name}} แล้ว {{count}} รายการ",
+      "synced_other": "ใช้การเปลี่ยนแปลงจาก {{name}} แล้ว {{count}} รายการ",
+      "keepSynced": "ซิงค์กับ Lightroom โดยอัตโนมัติ",
+      "keepSyncedTooltip": "RapidRAW จะรับการเปลี่ยนแปลงจากแค็ตตาล็อกนี้เมื่อไม่ได้เปิดแค็ตตาล็อกไว้ใน Lightroom หากติดตั้งปลั๊กอิน RapidRAW ใน Lightroom การเปลี่ยนแปลงที่ทำที่นี่จะซิงค์กลับไปยังแค็ตตาล็อกด้วย"
+    },
+    "navigator": {
+      "sections": {
+        "library": "คลังภาพ",
+        "keywords": "คำสำคัญ",
+        "browseBy": "เรียกดูตาม"
+      },
+      "views": {
+        "all": "ภาพทั้งหมด",
+        "recentlyAdded": "เพิ่มล่าสุด",
+        "quick": "อัลบั้มด่วน",
+        "recentlyEdited": "แก้ไขล่าสุด",
+        "offline": "ออฟไลน์"
+      },
+      "facets": {
+        "dates": "วันที่",
+        "cameras": "กล้อง",
+        "lenses": "เลนส์",
+        "places": "สถานที่",
+        "types": "ประเภทไฟล์"
+      },
+      "targetAlbum": "อัลบั้มเป้าหมาย",
+      "folderState": {
+        "scanning": "กำลังสแกน"
+      },
+      "synonyms": "คำพ้องความหมาย: {{list}}",
+      "menu": {
+        "addToLibrary": "เพิ่มลงในคลังภาพ",
+        "rescan": "สแกนอีกครั้ง",
+        "setTargetAlbum": "ตั้งเป็นอัลบั้มเป้าหมาย",
+        "addToTarget": "เพิ่มลงใน {{name}}",
+        "showPhotos": "แสดงภาพ",
+        "addToFilter": "เพิ่มลงในตัวกรอง",
+        "assignToSelection_one": "กำหนดให้ภาพที่เลือก",
+        "assignToSelection_other": "กำหนดให้ภาพที่เลือก {{count}} ภาพ",
+        "newKeyword": "คำสำคัญใหม่",
+        "newKeywordHere": "สร้างคำสำคัญที่นี่…",
+        "renameKeyword": "เปลี่ยนชื่อคำสำคัญ…",
+        "editSynonyms": "แก้ไขคำพ้องความหมาย…",
+        "mergeInto": "รวมเข้ากับ",
+        "mergeHere": "รวมที่นี่",
+        "moveTo": "ย้ายไปยัง",
+        "topLevel": "ระดับบนสุด",
+        "exportRules": "กฎการส่งออก",
+        "includeOnExport": "รวมไว้เมื่อส่งออก",
+        "exportParents": "ส่งออกคำสำคัญระดับบน",
+        "exportSynonyms": "ส่งออกคำพ้องความหมาย",
+        "private": "ส่วนตัว",
+        "deleteKeyword": "ลบคำสำคัญ",
+        "deleteItems_one": "ลบ {{count}} รายการ",
+        "deleteItems_other": "ลบ {{count}} รายการ",
+        "undoAction": "เลิกทำ {{action}}",
+        "redoAction": "ทำซ้ำ {{action}}"
+      },
+      "modals": {
+        "newKeyword": "คำสำคัญใหม่",
+        "renameKeyword": "เปลี่ยนชื่อคำสำคัญ",
+        "editSynonyms": "คำพ้องความหมายของ {{name}}",
+        "keywordPlaceholder": "ชื่อคำสำคัญ",
+        "synonymPlaceholder": "คำพ้องความหมาย"
+      },
+      "undo": {
+        "undone": "เลิกทำแล้ว: {{action}}",
+        "redone": "ทำซ้ำแล้ว: {{action}}",
+        "redo": "ทำซ้ำ",
+        "deleted": "ลบ {{name}} แล้ว",
+        "merged": "รวม {{name}} เข้ากับ {{target}} แล้ว",
+        "removedFolder": "นำ {{name}} ออกจากคลังภาพแล้ว"
+      },
+      "actions": {
+        "addToAlbum_one": "เพิ่ม {{count}} ภาพลงใน {{name}}",
+        "addToAlbum_other": "เพิ่ม {{count}} ภาพลงใน {{name}}",
+        "removeFromAlbum_one": "นำ {{count}} ภาพออกจาก {{name}}",
+        "removeFromAlbum_other": "นำ {{count}} ภาพออกจาก {{name}}",
+        "assignKeyword_one": "กำหนดคำสำคัญ {{name}} ให้กับ {{count}} ภาพ",
+        "assignKeyword_other": "กำหนดคำสำคัญ {{name}} ให้กับ {{count}} ภาพ",
+        "moveFiles_one": "ย้าย {{count}} ไฟล์ไปยัง {{name}}",
+        "moveFiles_other": "ย้าย {{count}} ไฟล์ไปยัง {{name}}",
+        "copyFiles_one": "คัดลอก {{count}} ไฟล์ไปยัง {{name}}",
+        "copyFiles_other": "คัดลอก {{count}} ไฟล์ไปยัง {{name}}",
+        "create": "สร้าง {{name}}",
+        "rename": "เปลี่ยนชื่อ {{name}}",
+        "changeIcon": "เปลี่ยนไอคอนของ {{name}}",
+        "move": "ย้าย {{name}}",
+        "copy": "คัดลอก {{name}}",
+        "delete": "ลบ {{name}}",
+        "edit": "แก้ไข {{name}}",
+        "addFolder": "เพิ่ม {{name}} ลงในคลังภาพ",
+        "removeFolder": "นำ {{name}} ออกจากคลังภาพ",
+        "merge": "รวม {{name}} เข้ากับ {{target}}",
+        "rating_one": "เปลี่ยนคะแนนของ {{count}} ภาพ",
+        "rating_other": "เปลี่ยนคะแนนของ {{count}} ภาพ",
+        "flag_one": "เปลี่ยนธงของ {{count}} ภาพ",
+        "flag_other": "เปลี่ยนธงของ {{count}} ภาพ",
+        "colorLabel_one": "เปลี่ยนป้ายสีของ {{count}} ภาพ",
+        "colorLabel_other": "เปลี่ยนป้ายสีของ {{count}} ภาพ"
+      },
+      "cancelJob": "ยกเลิก",
+      "failed": "ดำเนินการไม่สำเร็จ: {{err}}",
+      "cantMoveFolder": "ย้าย {{name}} ไปที่นั่นไม่ได้",
+      "photoOffline": "ภาพนี้ออฟไลน์อยู่"
+    },
+    "duplicates": {
+      "title": "ภาพซ้ำ",
+      "menu": {
+        "find": "ค้นหาภาพซ้ำ…",
+        "clear": "ล้างผลลัพธ์"
+      },
+      "none": "ไม่พบภาพซ้ำใน {{name}}",
+      "found_one": "พบภาพซ้ำ {{count}} กลุ่มใน {{name}}",
+      "found_other": "พบภาพซ้ำ {{count}} กลุ่มใน {{name}}",
+      "show": "แสดง",
+      "groups_one": "{{count}} กลุ่ม",
+      "groups_other": "{{count}} กลุ่ม",
+      "photos_one": "{{count}} ภาพ",
+      "photos_other": "{{count}} ภาพ",
+      "keep": "เก็บไว้",
+      "reject": "คัดออก",
+      "keepTooltip": "ปักธงคัดเข้าที่ภาพนี้และปักธงคัดออกที่ภาพอื่นในกลุ่ม",
+      "actions": {
+        "keep": "เก็บ {{name}} ไว้",
+        "reject": "คัด {{name}} ออก"
+      },
+      "allResolved": "ไม่มีภาพซ้ำเหลือในมุมมองนี้",
+      "selectionName_one": "เลือกไว้ {{count}} ภาพ",
+      "selectionName_other": "เลือกไว้ {{count}} ภาพ",
+      "search": {
+        "yes": "มีภาพซ้ำ",
+        "no": "ไม่มีภาพซ้ำ"
+      }
+    },
+    "review": {
+      "culling": "คัดเลือกภาพ",
+      "reasons": {
+        "fingerprint": "ไฟล์เหมือนกันทุกประการ",
+        "capture": "ภาพจากการถ่ายครั้งเดียวกัน",
+        "similar": "ภาพคล้ายกัน",
+        "blurry": "ภาพเบลอ",
+        "closedEyes": "หลับตา"
+      },
+      "best": "ดีที่สุด",
+      "score": "คะแนน {{score}}",
+      "sharpness": "ความคมชัด {{sharpness}}",
+      "rejectSuggested_one": "คัดออก {{count}} ภาพตามคำแนะนำ",
+      "rejectSuggested_other": "คัดออก {{count}} ภาพตามคำแนะนำ",
+      "allReviewed": "ตรวจครบทุกภาพในมุมมองนี้แล้ว"
     }
   },
   "masks": {
@@ -1618,15 +1970,6 @@
       "text": "ข้อความ",
       "rectangle": "สี่เหลี่ยมผืนผ้า",
       "pen": "ปากกา"
-    }
-  },
-  "menus": {
-    "tagging": {
-      "addTagTooltip": "เพิ่มแท็ก",
-      "noTags": "ยังไม่มีแท็ก",
-      "placeholder": "เพิ่มแท็ก...",
-      "removeTooltip": "นำแท็ก \"{{tag}}\" ออก",
-      "shortcutsHeading": "ปุ่มลัด"
     }
   },
   "modals": {
@@ -1725,50 +2068,31 @@
       "placeholder": "ป้อนชื่อกลุ่ม..."
     },
     "culling": {
-      "actionDelete": "ย้ายไปที่ถังขยะ",
-      "actionRateOne": "ให้คะแนน 1 ดาว",
-      "actionReject": "ทำเครื่องหมายคัดออก",
-      "applyButton_one": "ใช้กับ {{count}} ภาพ",
-      "applyButton_other": "ใช้กับ {{count}} ภาพ",
-      "bestImage": "ดีที่สุด",
       "blurLevels": {
         "high": "ทำเครื่องหมายภาพที่ไม่คมชัดเล็กน้อยด้วย",
         "low": "เฉพาะภาพที่เบลอชัดเจน",
         "medium": "ภาพเบลอและภาพหลุดโฟกัส"
       },
-      "blurryImagesTab": "ภาพเบลอ",
       "cancel": "ยกเลิก",
       "close": "ปิด",
-      "closedEyesTab": "หลับตา",
       "cullingFailed": "คัดเลือกภาพไม่สำเร็จ",
-      "cullingSuggestions": "คำแนะนำในการคัดเลือกภาพ",
       "detectClosedEyes": "ทำเครื่องหมายภาพที่มีคนหลับตา",
       "detectClosedEyesDesc": "ค้นหาภาพที่มีคนกะพริบตา การใช้โมเดล AI ตรวจจับใบหน้าจะทำให้การคัดเลือกภาพใช้เวลานานขึ้น",
-      "done": "เสร็จสิ้น",
       "downloadingModel": "กำลังดาวน์โหลดโมเดล AI ตรวจจับใบหน้า…",
-      "eyesClosed": "หลับตา",
       "failedNote_one": "ข้ามไป {{count}} ภาพเนื่องจากวิเคราะห์ไม่ได้",
       "failedNote_other": "ข้ามไป {{count}} ภาพเนื่องจากวิเคราะห์ไม่ได้",
       "filterBlurry": "ทำเครื่องหมายภาพเบลอ",
       "filterBlurryDesc": "ค้นหาภาพที่ไม่มีส่วนใดอยู่ในโฟกัส",
-      "groupHeader_one": "กลุ่ม {{index}} · {{count}} ภาพ",
-      "groupHeader_other": "กลุ่ม {{index}} · {{count}} ภาพ",
       "groupSimilar": "จัดกลุ่มภาพที่คล้ายกัน",
       "groupSimilarDesc": "จัดกลุ่มภาพที่ถ่ายต่อเนื่องหรือถ่ายซ้ำในช่วงเวลาเดียวกัน แล้วเลือกภาพที่ดีที่สุด",
       "noIssuesDesc": "ไม่มีภาพที่ต้องจัดการ ไม่พบภาพซ้ำ ภาพเบลอ หรือภาพที่มีคนหลับตา",
-      "noIssuesFound": "ไม่พบปัญหา!",
       "progressCount": "{{current}} จาก {{total}}",
-      "protected": "ให้คะแนนหรือคัดเข้าแล้ว",
       "protectedNote": "ระบบจะไม่แนะนำให้นำภาพที่คัดเข้าหรือภาพที่ได้คะแนนตั้งแต่ 2 ดาวขึ้นไปออก",
-      "score": "คะแนน {{score}}",
-      "selectionHint": "ระบบจะนำภาพที่แสดงจาง ๆ ออก คลิกภาพเพื่อเลือกว่าจะเก็บหรือนำออก",
       "sensitivity": {
         "high": "สูง",
         "low": "ต่ำ",
         "medium": "ปานกลาง"
       },
-      "sharpness": "ความคมชัด {{sharpness}}",
-      "similarGroupsTab": "ภาพที่คล้ายกัน",
       "similarityLevels": {
         "high": "รวมภาพที่จัดกรอบต่างกันเล็กน้อยไว้ในกลุ่มด้วย",
         "low": "เฉพาะภาพที่แทบเหมือนกันทุกจุด",
@@ -2014,29 +2338,29 @@
       "zoomDesc": "ความเร็วในการซูมพื้นที่แสดงภาพด้วยล้อเมาส์หรือการจีบนิ้ว"
     },
     "data": {
-      "aiTags": "ล้างแท็ก AI",
-      "aiTagsDesc": "ลบแท็ก AI ออกจากภาพในโฟลเดอร์หลัก โดยเก็บแท็กที่คุณเพิ่มเองไว้",
-      "allTags": "ล้างแท็กทั้งหมด",
-      "allTagsDesc": "ลบแท็กทั้งหมดออกจากภาพในโฟลเดอร์หลัก โดยเก็บป้ายสีไว้",
+      "aiTags": "ลบคำสำคัญจาก AI ออกจากทุกภาพ",
+      "aiTagsDesc": "ลบคำสำคัญจาก AI ออกจากภาพในโฟลเดอร์คลังภาพ โดยเก็บคำสำคัญที่คุณเพิ่มเองไว้",
+      "allTags": "ลบคำสำคัญทั้งหมดออกจากทุกภาพ…",
+      "allTagsDesc": "ลบคำสำคัญทั้งหมดออกจากภาพในโฟลเดอร์คลังภาพ โดยเก็บป้ายสีไว้",
       "clear": "ล้าง",
       "delete": "ลบ",
       "deleteEdits": "ลบการปรับแต่งทั้งหมด",
-      "deleteEditsDesc": "ลบไฟล์ไซด์คาร์ .rrdata ทั้งหมดในโฟลเดอร์หลัก การดำเนินการนี้เลิกทำไม่ได้",
+      "deleteEditsDesc": "ลบไฟล์ไซด์คาร์ .rrdata ทั้งหมดในโฟลเดอร์คลังภาพ การดำเนินการนี้เลิกทำไม่ได้",
       "libraryAndWorkspace": "คลังภาพและพื้นที่ทำงาน",
       "limit": "ขีดจำกัด",
       "modals": {
         "aiDenoiseMessage": "ต้องการล้างแคชการลดนอยส์ด้วย AI หรือไม่?\n\nภาพที่เปิดใช้การลดนอยส์ด้วย AI จะต้องลดนอยส์ใหม่ ซึ่งอาจใช้เวลาหลายนาทีต่อภาพ",
         "aiMapsMessage": "ต้องการล้างแผนที่ความลึกและแผนที่นอร์มัลหรือไม่?\n\nภาพที่ใช้การเบลอด้วยเลนส์ หมอก หรือการจัดแสงใหม่จะสร้างแผนที่อีกครั้งเมื่อเปิดภาพครั้งถัดไป",
-        "aiMessage": "ต้องการลบแท็กที่ AI สร้างทั้งหมดออกจากทุกภาพในทุกโฟลเดอร์หลักที่ใช้งานอยู่หรือไม่?\n\nแท็กที่คุณเพิ่มเองจะยังคงอยู่ การดำเนินการนี้เลิกทำไม่ได้",
+        "aiMessage": "ต้องการลบคำสำคัญจาก AI ออกจากทุกภาพในโฟลเดอร์คลังภาพหรือไม่?\n\nคำสำคัญที่คุณเพิ่มเองจะยังคงอยู่ การดำเนินการนี้เลิกทำไม่ได้",
         "aiUpscaleMessage": "ต้องการล้างแคช RapidRes หรือไม่?\n\nภาพที่เปิดใช้ RapidRes จะต้องขยายความละเอียดอีกครั้ง",
         "aiShakeReductionMessage": "ต้องการล้างแคชการลดภาพสั่นไหวหรือไม่?\n\nภาพที่เปิดใช้การลดภาพสั่นไหวจะต้องประมวลผลอีกครั้ง",
-        "allMessage": "ต้องการลบแท็กทั้งหมดที่ AI สร้างและที่คุณเพิ่มเองออกจากทุกภาพในทุกโฟลเดอร์หลักที่ใช้งานอยู่หรือไม่?\n\nการดำเนินการนี้เลิกทำไม่ได้",
+        "allMessage": "ต้องการลบคำสำคัญทั้งหมด รวมถึงคำสำคัญที่คุณเพิ่มเอง ออกจากทุกภาพในโฟลเดอร์คลังภาพหรือไม่?\n\nการดำเนินการนี้เลิกทำไม่ได้",
         "cacheMessage": "ต้องการล้างแคชภาพขนาดย่อหรือไม่?\n\nระบบจะต้องสร้างภาพขนาดย่อทั้งหมดใหม่ ซึ่งอาจใช้เวลานานสำหรับโฟลเดอร์ขนาดใหญ่",
-        "confirmAiTitle": "ยืนยันการลบแท็ก AI",
-        "confirmAllTitle": "ยืนยันการลบแท็กทั้งหมด",
+        "confirmAiTitle": "ลบคำสำคัญจาก AI หรือไม่?",
+        "confirmAllTitle": "ลบคำสำคัญทั้งหมดหรือไม่?",
         "confirmClear": "ล้าง",
-        "confirmClearAi": "ล้างแท็ก AI",
-        "confirmClearAll": "ล้างแท็กทั้งหมด",
+        "confirmClearAi": "ลบคำสำคัญจาก AI",
+        "confirmClearAll": "ลบคำสำคัญทั้งหมด",
         "confirmDeleteAllEdits": "ลบการปรับแต่งทั้งหมด",
         "confirmResetLayout": "รีเซ็ตเค้าโครง",
         "confirmResetLayoutTitle": "รีเซ็ตเค้าโครงพื้นที่ทำงาน",
@@ -2045,7 +2369,7 @@
         "metadataMessage": "ต้องการล้างแคชข้อมูลเมตาหรือไม่?\n\nระบบจะอ่านข้อมูลเมตาจากไฟล์อีกครั้งขณะที่คุณเรียกดู",
         "modelsMessage": "ต้องการลบโมเดล AI ที่ดาวน์โหลดไว้หรือไม่?\n\nระบบจะดาวน์โหลดโมเดลอีกครั้งเมื่อใช้ฟีเจอร์ AI ครั้งถัดไป",
         "resetLayoutMessage": "ต้องการรีเซ็ตเค้าโครงพื้นที่ทำงานหรือไม่? ตำแหน่งที่ตรึงแผง ความกว้างของแผง และตำแหน่งปุ่มสลับทั้งหมดจะกลับไปเป็นค่าเริ่มต้น",
-        "sidecarMessage": "ต้องการลบไฟล์ไซด์คาร์ทั้งหมดหรือไม่?\n\nการปรับแต่งทั้งหมดของทุกภาพในทุกโฟลเดอร์หลักที่ใช้งานอยู่และโฟลเดอร์ย่อยจะถูกลบอย่างถาวร",
+        "sidecarMessage": "ต้องการลบไฟล์ไซด์คาร์ทั้งหมดหรือไม่?\n\nการปรับแต่งทั้งหมดของทุกภาพในทุกโฟลเดอร์คลังภาพและโฟลเดอร์ย่อยจะถูกลบอย่างถาวร",
         "videoProxiesMessage": "ต้องการล้างไฟล์พร็อกซีวิดีโอหรือไม่?\n\nระบบจะสร้างไฟล์ใหม่เมื่อใช้พร็อกซีอีกครั้ง",
         "videoReversedMessage": "ต้องการล้างคลิปที่เล่นย้อนกลับหรือไม่?\n\nระบบจะเตรียมคลิปที่เล่นย้อนกลับใหม่เมื่อใช้ครั้งถัดไป",
         "videoAnalysisMessage": "ต้องการล้างผลการวิเคราะห์วิดีโอหรือไม่?\n\nระบบจะต้องวิเคราะห์การลดภาพสั่นไหว มาสก์ AI ที่ติดตามทุกเฟรม จังหวะ และแถบภาพอีกครั้ง",
@@ -2053,6 +2377,7 @@
       },
       "noFolders": "ยังไม่ได้เลือกโฟลเดอร์",
       "refresh": "รีเฟรช",
+      "remove": "นำออก",
       "reset": "รีเซ็ต",
       "resetLayoutDesc": "คืนตำแหน่งที่ตรึงแผง ขนาด และปุ่มสลับตามเค้าโครงเริ่มต้น",
       "resetLayoutTitle": "รีเซ็ตเค้าโครงพื้นที่ทำงาน",
@@ -2060,13 +2385,13 @@
       "statuses": {
         "aiDenoiseSuccess": "ล้างแคชการลดนอยส์ด้วย AI แล้ว",
         "aiShakeReductionSuccess": "ล้างแคชการลดภาพสั่นไหวแล้ว",
-        "aiSuccess": "อัปเดต {{count}} ไฟล์และลบแท็ก AI แล้ว",
-        "aiSuccess_one": "อัปเดต {{count}} ไฟล์และลบแท็ก AI แล้ว",
-        "aiSuccess_other": "อัปเดต {{count}} ไฟล์และลบแท็ก AI แล้ว",
+        "aiSuccess": "ลบคำสำคัญจาก AI ออกจากภาพ {{count}} ภาพแล้ว",
+        "aiSuccess_one": "ลบคำสำคัญจาก AI ออกจากภาพ {{count}} ภาพแล้ว",
+        "aiSuccess_other": "ลบคำสำคัญจาก AI ออกจากภาพ {{count}} ภาพแล้ว",
         "aiUpscaleSuccess": "ล้างแคช RapidRes แล้ว",
-        "allSuccess": "อัปเดต {{count}} ไฟล์และลบแท็กทั้งหมดยกเว้นป้ายสีแล้ว",
-        "allSuccess_one": "อัปเดต {{count}} ไฟล์และลบแท็กทั้งหมดยกเว้นป้ายสีแล้ว",
-        "allSuccess_other": "อัปเดต {{count}} ไฟล์และลบแท็กทั้งหมดยกเว้นป้ายสีแล้ว",
+        "allSuccess": "ลบคำสำคัญทั้งหมดออกจากภาพ {{count}} ภาพแล้ว",
+        "allSuccess_one": "ลบคำสำคัญทั้งหมดออกจากภาพ {{count}} ภาพแล้ว",
+        "allSuccess_other": "ลบคำสำคัญทั้งหมดออกจากภาพ {{count}} ภาพแล้ว",
         "cacheSuccess": "ล้างแคชภาพขนาดย่อแล้ว",
         "cleared": "ล้างแล้ว",
         "layoutResetSuccess": "คืนค่าเค้าโครงพื้นที่ทำงานเป็นค่าเริ่มต้นแล้ว",
@@ -2113,13 +2438,13 @@
       "checkForUpdates": "ตรวจหาการอัปเดต",
       "checkForUpdatesDesc": "ตรวจสอบรุ่นล่าสุดบน GitHub เมื่อเปิดหน้าจอเริ่มต้น",
       "createXmp": "สร้างไฟล์ XMP ที่ขาดไป",
-      "createXmpDesc": "สร้างไฟล์ XMP สำหรับภาพที่ยังไม่มี เพื่อให้แอปอื่นเห็นคะแนน ป้ายกำกับ และแท็กของคุณ",
+      "createXmpDesc": "สร้างไฟล์ XMP สำหรับภาพที่ยังไม่มี เพื่อให้แอปอื่นเห็นคะแนน ป้ายกำกับ และคำสำคัญของคุณ",
       "displayEditIcon": "แสดงไอคอนการปรับแต่ง",
       "displayEditIconDesc": "แสดงไอคอนกำกับภาพที่ปรับแต่งแล้วในคลังภาพ",
       "focusMode": "โหมดโฟกัส",
       "focusModeDesc": "ปิดแผงอื่นเมื่อคุณเปิดแผงใดแผงหนึ่ง",
       "folderImageCounts": "จำนวนภาพในโฟลเดอร์",
-      "folderImageCountsDesc": "แสดงเมื่อวางตัวชี้เหนือโฟลเดอร์ในโครงสร้างโฟลเดอร์",
+      "folderImageCountsDesc": "แสดงจำนวนภาพข้างโฟลเดอร์ อัลบั้ม และคำสำคัญเมื่อวางตัวชี้เหนือแผงแหล่งที่มา",
       "font": "แบบอักษร",
       "fontDesc": "แบบอักษรของส่วนติดต่อผู้ใช้",
       "hideCollapsedPanels": "ซ่อนแผงที่ยุบไว้",
@@ -2141,7 +2466,7 @@
       "uiScaleDesc": "ปรับแยกจากขนาดการแสดงผลของระบบ เลือกแบบกะทัดรัดเพื่อให้จอเล็กแสดงรายการได้มากขึ้น",
       "uiScaleLarge": "ใหญ่",
       "xmpSync": "ซิงค์ข้อมูลเมตา XMP",
-      "xmpSyncDesc": "ซิงค์คะแนน ป้ายสี และแท็กกับไฟล์ไซด์คาร์ XMP"
+      "xmpSyncDesc": "ซิงค์คะแนน ป้ายสี และคำสำคัญกับไฟล์ไซด์คาร์ XMP"
     },
     "keybinds": {
       "actions": {
@@ -2272,7 +2597,8 @@
         "video_panel_inspector": "แสดง/ซ่อนแผงคุณสมบัติ",
         "video_panel_effects": "แสดง/ซ่อนแผงข้อความและเอฟเฟกต์เปลี่ยนฉาก",
         "video_panel_captions": "แสดง/ซ่อนแผงคำบรรยาย",
-        "video_panel_mixer": "แสดง/ซ่อนแผงมิกซ์เสียง"
+        "video_panel_mixer": "แสดง/ซ่อนแผงมิกซ์เสียง",
+        "toggle_history": "แสดงหรือซ่อนแผงประวัติ"
       },
       "tips": {
         "cycle_zoom": "สลับระหว่างขนาดพอดีหน้าต่าง สองเท่าของขนาดพอดี และ 100%",
@@ -2541,26 +2867,25 @@
       "wgpuDesc": "วาดภาพตัวอย่างบน GPU โดยตรงโดยไม่ผ่าน WebView เพื่อให้ภาพตัวอย่างอัปเดตเร็วขึ้น"
     },
     "tagging": {
-      "addCustomPlaceholder": "เพิ่มแท็ก AI ที่กำหนดเอง (คั่นด้วยจุลภาค)...",
-      "addCustomTooltip": "เพิ่มแท็ก AI",
-      "addShortcutsPlaceholder": "เพิ่มทางลัด (คั่นด้วยจุลภาค)...",
-      "addShortcutTooltip": "เพิ่มทางลัด",
-      "aiTagging": "การติดแท็กด้วย AI",
-      "aiTaggingDesc": "ใช้โมเดล CLIP ในเครื่องติดแท็กภาพเพื่อให้ค้นหาได้ ต้องดาวน์โหลดโมเดลและจะทำให้เปิดดูโฟลเดอร์ช้าลง",
+      "addCustomPlaceholder": "เพิ่มคำสำคัญที่กำหนดเองสำหรับ AI (คั่นด้วยจุลภาค)…",
+      "addCustomTooltip": "เพิ่มคำสำคัญสำหรับ AI",
+      "aiTagging": "แนะนำคำสำคัญอัตโนมัติ",
+      "aiTaggingDesc": "แสดงคำแนะนำใต้ช่องคำสำคัญทันทีที่เลือกภาพ โดยใช้โมเดล CLIP ที่ทำงานในเครื่องและดาวน์โหลดเมื่อใช้งานครั้งแรก ระบบจะเพิ่มเฉพาะคำสำคัญที่คุณยอมรับ",
       "amount": "ปริมาณ",
-      "clearCustomTooltip": "ล้างรายการแท็ก AI",
-      "clearShortcutsTooltip": "ล้างทางลัดการติดแท็ก",
-      "customList": "รายการแท็ก AI ที่กำหนดเอง",
-      "customListDesc": "เมื่อกำหนดแล้ว AI จะใช้เฉพาะแท็กเหล่านี้แทนรายการที่มีมาให้ รองรับเฉพาะภาษาอังกฤษ",
-      "maxAiTags": "จำนวนแท็ก AI สูงสุด",
-      "maxAiTagsDesc": "จำนวนแท็กสูงสุดที่ AI จะเพิ่มให้แต่ละภาพ",
-      "noCustomTags": "ไม่มีแท็ก AI ที่กำหนดเอง จึงใช้รายการที่มีมาให้",
-      "noShortcuts": "ยังไม่ได้เพิ่มทางลัด",
-      "removeCustomTooltip": "นำแท็ก \"{{tag}}\" ออก",
-      "removeShortcutTooltip": "นำทางลัด \"{{shortcut}}\" ออก",
-      "shortcuts": "ทางลัดการติดแท็ก",
-      "shortcutsDesc": "แท็กที่แสดงในเมนูคลิกขวาสำหรับติดแท็ก",
-      "title": "การติดแท็ก"
+      "clearCustomTooltip": "ล้างรายการคำสำคัญสำหรับ AI",
+      "customList": "รายการคำสำคัญที่กำหนดเองสำหรับ AI",
+      "customListDesc": "เมื่อกำหนดรายการนี้แล้ว AI จะแนะนำเฉพาะคำสำคัญในรายการนี้แทนรายการที่มีมาให้ รองรับเฉพาะภาษาอังกฤษ",
+      "noCustomTags": "ยังไม่ได้กำหนดคำสำคัญสำหรับ AI จึงใช้รายการที่มีมาให้",
+      "removeCustomTooltip": "นำคำสำคัญ \"{{tag}}\" ออก",
+      "title": "คำสำคัญ",
+      "keywordList": "รายการคำสำคัญ",
+      "keywordListDesc": "นำเข้าหรือส่งออกคำสำคัญเป็นไฟล์ข้อความในรูปแบบที่ Lightroom Classic ใช้",
+      "importList": "นำเข้า…",
+      "exportList": "ส่งออก…",
+      "listFile": "รายการคำสำคัญ",
+      "listExported": "ส่งออกรายการคำสำคัญแล้ว",
+      "listImported_one": "นำเข้าคำสำคัญใหม่ {{count}} คำแล้ว",
+      "listImported_other": "นำเข้าคำสำคัญใหม่ {{count}} คำแล้ว"
     },
     "thanks": {
       "description": "ขอขอบคุณโครงการต่อไปนี้ที่มีส่วนสำคัญอย่างยิ่งในการพัฒนา RapidRAW",
@@ -2597,6 +2922,33 @@
     "title": "การตั้งค่า",
     "tooltips": {
       "goHome": "ไปที่หน้าแรก"
+    },
+    "library": {
+      "title": "คลังภาพ",
+      "description": "แชร์คะแนน ป้ายกำกับ และคำสำคัญกับแอปอื่นผ่านไฟล์ XMP และแชร์อัลบั้มกับ Lightroom Classic ได้ด้วย",
+      "lightroom": {
+        "title": "Lightroom Classic",
+        "description": "ส่งคะแนน ธง ป้ายสี คำสำคัญ และอัลบั้มกลับไปยังแค็ตตาล็อก Lightroom Classic ที่นำเข้าไว้",
+        "install": "ติดตั้งปลั๊กอิน Lightroom…",
+        "chooseFolder": "เลือกโฟลเดอร์ Modules ของ Lightroom",
+        "installed": "ติดตั้งปลั๊กอินใน {{path}} แล้ว",
+        "pluginMissing": "ยังไม่ได้ติดตั้งปลั๊กอิน Lightroom",
+        "applying": "Lightroom กำลังใช้การเปลี่ยนแปลง…",
+        "missing_one": "มี {{count}} ภาพที่ไม่อยู่ในแค็ตตาล็อกนี้",
+        "missing_other": "มี {{count}} ภาพที่ไม่อยู่ในแค็ตตาล็อกนี้",
+        "failed_one": "Lightroom ใช้การเปลี่ยนแปลงไม่ได้ {{count}} รายการ",
+        "failed_other": "Lightroom ใช้การเปลี่ยนแปลงไม่ได้ {{count}} รายการ",
+        "waiting_one": "มีการเปลี่ยนแปลง {{count}} รายการที่รอให้ Lightroom นำไปใช้",
+        "waiting_other": "มีการเปลี่ยนแปลง {{count}} รายการที่รอให้ Lightroom นำไปใช้",
+        "upToDate": "เป็นปัจจุบันแล้ว · ใช้การเปลี่ยนแปลงล่าสุดเมื่อ {{date}}",
+        "neverApplied": "ยังไม่ได้ส่งการเปลี่ยนแปลง",
+        "syncNow": "ซิงค์ตอนนี้",
+        "stopSyncing": "หยุดซิงค์",
+        "lastRead": "อ่านข้อมูลจาก Lightroom เมื่อ {{date}}",
+        "closeLightroom": "Lightroom เปิดแค็ตตาล็อกนี้อยู่ ระบบจะอ่านการเปลี่ยนแปลงเมื่อปิด Lightroom แล้ว",
+        "stopSyncingMessage": "RapidRAW จะหยุดอ่านและส่งการเปลี่ยนแปลงระหว่างแอปกับ {{name}} ภาพ คำสำคัญ และอัลบั้มที่นำเข้าไว้แล้วจะยังคงอยู่"
+      },
+      "importDescription": "นำเข้าคะแนน ป้ายกำกับ คำสำคัญ และอัลบั้มจาก Lightroom Classic, Capture One, darktable หรือ digiKam"
     }
   },
   "tethering": {
@@ -2969,6 +3321,8 @@
       "buttonMultiple_one": "ส่งออกวิดีโอ {{count}} รายการ",
       "buttonMultiple_other": "ส่งออกวิดีโอ {{count}} รายการ",
       "uploading": "กำลังอัปโหลดไปยัง Immich… {{percent}}%",
+      "waiting_one": "กำลังรอไฟล์ต้นฉบับ · {{count}} คลิปออฟไลน์",
+      "waiting_other": "กำลังรอไฟล์ต้นฉบับ · {{count}} คลิปออฟไลน์",
       "keptLocally": "ไม่ได้อัปโหลดไปยัง Immich ({{reason}}) บันทึกไว้ใน {{folder}} แล้ว"
     },
     "inspector": {
@@ -3713,6 +4067,25 @@
       "reset": "รีเซ็ตภาพย่อ",
       "failed": "ไม่สามารถตั้งค่าภาพย่อได้",
       "imageFiles": "ภาพ"
+    }
+  },
+  "metadata": {
+    "iptc": {
+      "title": "คำอธิบาย",
+      "details": "ชื่อภาพ ผู้สร้างสรรค์ และสถานที่",
+      "mixed": "ค่าต่างกัน",
+      "location": "สถานที่",
+      "fields": {
+        "title": "ชื่อภาพ",
+        "caption": "คำบรรยายภาพ",
+        "creator": "ผู้สร้างสรรค์",
+        "copyright": "ลิขสิทธิ์",
+        "sublocation": "สถานที่ย่อย",
+        "city": "เมือง",
+        "state": "รัฐ / จังหวัด",
+        "country": "ประเทศ",
+        "countryCode": "รหัสประเทศ"
+      }
     }
   }
 }
