@@ -1,3 +1,4 @@
+const publishedImages=new Set([])
 const $=s=>document.querySelector(s),main=$('main'),pad=n=>String(n).padStart(2,'0')
 function save(k,v){try{localStorage.setItem('rr-'+k,v)}catch{}}
 function read(k){try{return localStorage.getItem('rr-'+k)}catch{}}
@@ -28,12 +29,13 @@ function landscape(){
  return `<svg class="land" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#814358"/><stop offset=".36" stop-color="#ff975e"/><stop offset=".6" stop-color="#ffda92"/></linearGradient><filter id="grain"><feTurbulence baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter></defs><rect width="800" height="500" fill="url(#sky)"/><circle cx="492" cy="143" r="65" fill="#ffedb5"/>${ridge}<rect width="800" height="500" filter="url(#grain)" opacity=".2"/></svg>`
 }
 function home(){
- main.innerHTML=`<div class="hero"><div><div class="tag">คู่มือชุมชน &nbsp; / &nbsp; WINDOWS x64 · 1.7.3 TH.2</div><h1>RapidRAW<br><em>ภาษาไทย</em></h1><p>เรียนรู้การแต่งภาพ RAW ทีละขั้น ตั้งแต่เปิดภาพแรก<br class="wide"> ปรับแสงและสี จนถึงส่งออกภาพพร้อมแชร์</p><div class="actions"><a class="primary" href="#start">เริ่มใช้งาน <span>→</span></a><a class="secondary" href="#install">${down} รุ่นทดลอง</a></div></div>
+ main.innerHTML=`<div class="hero"><div><div class="tag">คู่มือชุมชน &nbsp; / &nbsp; WINDOWS x64 · 1.7.3 TH.2</div><h1>RapidRAW<br><em>ภาษาไทย</em></h1><p>เรียนรู้การแต่งภาพ RAW ทีละขั้น ตั้งแต่เปิดภาพแรก<br class="wide"> ปรับแสงและสี จนถึงส่งออกภาพพร้อมแชร์</p><div class="actions"><a class="primary" href="#start">เริ่มใช้งาน <span>→</span></a><a class="secondary" href="#install">${down} ดาวน์โหลด</a></div></div>
  <div><div class="frame" id="P01"><div class="scene">${landscape()}</div><div class="scene before"></div><div class="line"><b>‹　›</b></div><input type="range" min="0" max="100" value="46" aria-label="เลื่อนเปรียบเทียบก่อนและหลังแต่ง"><label>ก่อนแต่ง</label><label>หลังแต่ง</label></div><div class="caption">ภาพจำลอง · เลื่อนเพื่อเปรียบเทียบก่อนและหลังแต่ง</div></div></div>
  <div class="heading" id="guide"><h2>คู่มือการใช้งาน</h2><span>14 บท</span></div><div class="grid">${links()}</div>
  <div class="more"><h3>อ่านต่อที่คู่มือต้นฉบับ <small>EN</small></h3><div class="links">${[['กล้องที่รองรับ','https://getrapidraw.com/cameras'],['ชนิดไฟล์','file-formats'],['สีและ HDR','getting-started/color-management'],['คีย์ลัด','productivity/keyboard-shortcuts'],['แต่งหลายภาพ','productivity/batch-processing'],['วิดีโอ','video/getting-started'],['แก้ปัญหา Windows','troubleshooting/windows'],['ทุกหัวข้อ','']].map(([t,h])=>'<a href="'+(h.startsWith('https')?h:docs+h)+'">'+t+' <span class="out">→</span></a>').join('')}</div></div>`
  const f=$('.frame');$('.before').innerHTML=$('.scene').innerHTML
  f.querySelector('input').oninput=e=>f.style.setProperty('--cut',e.target.value+'%')
+ if(!['P01','P02'].every(id=>publishedImages.has(id)))return
  const imgs=['P01','P02'].map(id=>{let img=new Image();img.alt=id==='P01'?'ก่อนแต่ง':'หลังแต่ง';img.src='images/'+id+'.jpg';return img})
  Promise.all(imgs.map(i=>i.decode())).then(()=>{if(f.isConnected){$('.before').replaceChildren(imgs[0]);$('.scene').replaceChildren(imgs[1]);$('.before').style.filter='none';$('.caption').textContent='เลื่อนแถบกลางเพื่อเปรียบเทียบภาพ'}}).catch(()=>{})
 }
@@ -42,7 +44,7 @@ function article(i){
  const jump=(j,p)=>chapters[j]?`<a href="#${chapters[j][0]}">${p} ${chapters[j][1]}</a>`:'<a href="#guide">สารบัญ</a>'
  main.innerHTML=`<div class="layout"><aside><a href="#guide">← คู่มือทั้งหมด</a>${links(true)}</aside><article><a href="#guide">คู่มือ</a>　/　บทที่ ${pad(i+1)}<h1>${title}</h1><div class="tag">${en}</div><p class="intro">${desc}</p>${body.map(s=>{
  if(s.startsWith('!'))return '<div class="tip">'+s.slice(1)+'</div>'
- if(!s.includes('|'))return figure(s)
+ if(!s.includes('|'))return publishedImages.has(s)?figure(s):''
  const [h,p]=s.split('|');return '<h2>'+h+'</h2><p>'+p+'</p>'}).join('')}
  <a href="${docs+url}">อ่านคู่มือต้นฉบับ (EN) <span class="out">→</span></a><div class="pager">${jump(i-1,'←')}${jump(i+1,'ถัดไป ·')}</div></article></div>`
  main.querySelectorAll('[data-file]').forEach(img=>{img.onload=()=>{img.hidden=false;img.tabIndex=0;img.onclick=()=>{$('#zoom img').src=img.src;$('#zoom img').alt=img.alt;$('#zoom').showModal()};img.onkeydown=e=>{if(e.key==='Enter')img.click()}};img.src='images/'+img.dataset.file})
