@@ -22,6 +22,7 @@ import cs from './locales/cs.json';
 import lt from './locales/lt.json';
 import sv from './locales/sv.json';
 import vi from './locales/vi.json';
+import th from './locales/th.json';
 
 const osPlatform = (() => {
   try {
@@ -52,6 +53,7 @@ i18n.use(initReactI18next).init({
     lt: { translation: lt },
     sv: { translation: sv },
     vi: { translation: vi },
+    th: { translation: th },
   },
   lng: 'en',
   fallbackLng: 'en',

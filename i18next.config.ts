@@ -21,6 +21,7 @@ export default defineConfig({
     'lt',
     'sv',
     'vi',
+    'th',
   ],
   extract: {
     input: ['src/**/*.{ts,tsx}'],
