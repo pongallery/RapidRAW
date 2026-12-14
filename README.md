@@ -1,8 +1,12 @@
 # RapidRAW ภาษาไทย 🇹🇭
 
-[**ดาวน์โหลดตัวติดตั้ง Windows x64 (.exe)**](https://github.com/pongallery/RapidRAW/releases/download/v1.7.3-th.1/RapidRAW_1.7.3_x64-setup.exe) · [คู่มือภาษาไทยและวิธีตรวจไฟล์](docs/windows-th.md)
+**[ดาวน์โหลดซอร์สทดสอบรอบใหม่สำหรับ Windows x64](https://github.com/pongallery/RapidRAW/archive/refs/heads/release/th-1.7.3.zip)** · [วิธีสร้างตัวติดตั้ง](https://github.com/pongallery/RapidRAW/tree/release/th-1.7.3#readme)
 
-รุ่นทดลอง 1.7.3 สำหรับ Windows 10 และ 11 (Intel / AMD 64 บิต) ตัวติดตั้งยังไม่มีลายเซ็นดิจิทัล และอาจแทนที่ RapidRAW รุ่นเดิม โปรดสำรองการตั้งค่าและตรวจ SHA-256 ตามคู่มือก่อนติดตั้ง
+สาขา `release/th-1.7.3` ใช้แท็ก v1.7.3 ของโครงการหลักเป็นฐาน มีคำแปล 2,961 รายการและปรับปรุงแพ็กเกจ npm แล้ว ยังไม่มีไฟล์ติดตั้งของสาขานี้
+
+> **รุ่นเดิม** [คู่มือและข้อมูลตรวจสอบไฟล์ v1.7.3-th.1](docs/windows-th.md) ใช้กับตัวติดตั้งรุ่นทดลองครั้งที่ 1 เท่านั้น เมื่อ 14 ธันวาคม 2026 [VirusTotal](https://www.virustotal.com/gui/file/c20f6ffda53c4db15761876f271b9bff979231e6ae1a7e6a7c303bbaabfec640) รายงานการแจ้งเตือนจาก Trapmine 1 ใน 68 เอนจิน สาเหตุยังอยู่ระหว่างตรวจสอบ
+
+## สาขาพัฒนา main
 
 [ดาวน์โหลดซอร์สโค้ด ZIP](https://github.com/pongallery/RapidRAW/archive/refs/heads/main.zip) · [ตรวจคำแปล](src/i18n/locales/th.json) · [RapidRAW ต้นฉบับ](https://github.com/CyberTimon/RapidRAW)
 
