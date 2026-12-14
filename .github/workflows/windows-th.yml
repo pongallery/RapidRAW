@@ -1,0 +1,17 @@
+name: RapidRAW Thai Windows x64
+on:
+  push:
+    branches: [test/windows-th-stable]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    uses: ./.github/workflows/build.yml
+    with:
+      platform: windows-latest
+      target: ''
+      build-args: '--bundles nsis'
+      asset-prefix: RapidRAW-Thai-x64
