@@ -1,5 +1,9 @@
 # RapidRAW ภาษาไทย 🇹🇭
 
+[**ดาวน์โหลดตัวติดตั้ง Windows x64 (.exe)**](https://github.com/pongallery/RapidRAW/releases/download/v1.7.3-th.1/RapidRAW_1.7.3_x64-setup.exe) · [คู่มือภาษาไทยและวิธีตรวจไฟล์](docs/windows-th.md)
+
+รุ่นทดลอง 1.7.3 สำหรับ Windows 10 และ 11 (Intel / AMD 64 บิต) ตัวติดตั้งยังไม่มีลายเซ็นดิจิทัล และอาจแทนที่ RapidRAW รุ่นเดิม โปรดสำรองการตั้งค่าและตรวจ SHA-256 ตามคู่มือก่อนติดตั้ง
+
 [ดาวน์โหลดซอร์สโค้ด ZIP](https://github.com/pongallery/RapidRAW/archive/refs/heads/main.zip) · [ตรวจคำแปล](src/i18n/locales/th.json) · [RapidRAW ต้นฉบับ](https://github.com/CyberTimon/RapidRAW)
 
 โครงการของ [pongallery](https://github.com/pongallery) สำหรับช่างภาพที่อยากแต่งภาพ RAW ด้วยเมนูภาษาไทย เราแปลเมนู เครื่องมือแต่งภาพ และข้อความใน RapidRAW เพื่อให้ชุมชนได้ทดลองใช้และช่วยกันตรวจคำศัพท์ก่อนเสนอกลับไปยังโครงการหลัก
@@ -14,7 +18,7 @@
 
 ภาพจากการทดสอบหน้าตั้งค่าใน Chromium โดยจำลองการเชื่อมต่อกับ Tauri ยังต้องตรวจสอบบน Windows จริง
 
-## ทดลองบน Windows 10 และ 11 (Intel / AMD 64 บิต)
+## สำหรับนักพัฒนาที่ต้องการสร้างโปรแกรมจากซอร์สบน Windows
 
 ไฟล์ ZIP ด้านบนเป็นซอร์สโค้ด หากต้องการเปิดโปรแกรมจากซอร์ส ให้ติดตั้ง [เครื่องมือสำหรับ Tauri บน Windows](https://v2.tauri.app/start/prerequisites/#windows) รวมถึง Microsoft C++ Build Tools, WebView2, Rust แบบ MSVC และ [Node.js 22](https://nodejs.org/) ก่อน
 
